@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Juros</title>
+
+  <!-- Linkando CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Calculadora de Juros</h1>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('simples')">Simples</div>
+    <div class="tab" onclick="switchTab('composto')">Composto</div>
+  </div>
+
+  <div class="form-group">
+    <label>Capital (R$)</label>
+    <input type="number" id="capital">
+  </div>
+
+  <div class="form-group">
+    <label>Aporte mensal (opcional)</label>
+    <input type="number" id="aporte">
+  </div>
+
+  <div class="form-group">
+    <label>Taxa</label>
+    <div class="inline">
+      <input type="number" id="taxa">
+      <select id="taxaPeriodo">
+        <option value="dia">% ao dia</option>
+        <option value="mes" selected>% ao mês</option>
+        <option value="ano">% ao ano</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Tempo</label>
+    <div class="inline">
+      <input type="number" id="tempo">
+      <select id="tempoPeriodo">
+        <option value="dia">dias</option>
+        <option value="mes" selected>meses</option>
+        <option value="ano">anos</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="calcular()">Calcular</button>
+
+  <canvas id="grafico"></canvas>
+
+  <div class="result" id="resultado">Resultado</div>
+</div>
+
+<footer>
+  © 2026 Desenvolvido por Jhony Carvalho
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Linkando JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
