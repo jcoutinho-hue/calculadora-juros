@@ -2,6 +2,11 @@
 
 Simulador de juros simples e composto com gráfico interativo.
 
+🔗 **Acesse o projeto online:**  
+https://jcoutinho-hue.github.io/calculadora-juros/
+
+---
+
 ## 🚀 Funcionalidades
 - Cálculo de juros simples e composto
 - Aporte mensal opcional
@@ -9,14 +14,20 @@ Simulador de juros simples e composto com gráfico interativo.
 - Gráfico de evolução
 - Layout responsivo (mobile)
 
+---
+
 ## 🛠 Tecnologias
 - HTML
 - CSS
 - JavaScript
 - Chart.js
 
+---
+
 ## 📊 Objetivo
-Projeto desenvolvido para prática de lógica e desenvolvimento front-end.
+Projeto desenvolvido para prática de lógica de programação e desenvolvimento front-end.
+
+---
 
 ## 👨‍💻 Autor
 Jhony Carvalho
