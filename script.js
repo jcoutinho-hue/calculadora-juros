@@ -44,7 +44,7 @@ function calcular() {
     if (tipo === 'composto') {
       montante = montante * (1 + taxa) + aporte;
     } else {
-      montante += montante * taxa + aporte;
+      montante += capital * taxa + aporte; // juros sempre sobre o capital inicial
     }
 
     valores.push(montante);
