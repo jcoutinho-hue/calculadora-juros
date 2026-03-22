@@ -1,11 +1,71 @@
 let tipo = 'simples';
 
-function switchTab(t) {
+/* =========================
+   TROCA DE ABA
+========================= */
+function switchTab(t, el) {
   tipo = t;
   document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-  event.target.classList.add('active');
+  el.classList.add('active');
 }
 
+/* =========================
+   MÁSCARA DE MOEDA (ROBUSTA)
+========================= */
+function formatarMoeda(input) {
+  let valor = input.value;
+
+  // Remove tudo que não é número
+  valor = valor.replace(/\D/g, '');
+
+  if (!valor) {
+    input.value = '';
+    return;
+  }
+
+  // Converte para número e formata
+  valor = (Number(valor) / 100).toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  input.value = valor;
+}
+
+/* =========================
+   CONVERTER TEXTO -> NÚMERO
+========================= */
+function parseMoeda(valor) {
+  if (!valor) return 0;
+
+  return parseFloat(
+    valor.replace(/\./g, '').replace(',', '.')
+  );
+}
+
+/* =========================
+   GARANTIR QUE O DOM CARREGOU
+========================= */
+document.addEventListener('DOMContentLoaded', () => {
+  const capitalInput = document.getElementById('capital');
+  const aporteInput = document.getElementById('aporte');
+
+  if (capitalInput) {
+    capitalInput.addEventListener('input', function () {
+      formatarMoeda(this);
+    });
+  }
+
+  if (aporteInput) {
+    aporteInput.addEventListener('input', function () {
+      formatarMoeda(this);
+    });
+  }
+});
+
+/* =========================
+   CONVERSÕES
+========================= */
 function converterTaxaParaMes(taxa, periodo) {
   taxa = taxa / 100;
 
@@ -20,11 +80,16 @@ function converterTempoParaMeses(tempo, periodo) {
   if (periodo === 'ano') return tempo * 12;
 }
 
+/* =========================
+   CÁLCULO PRINCIPAL
+========================= */
 function calcular() {
-  const capital = parseFloat(document.getElementById('capital').value);
-  const aporte = parseFloat(document.getElementById('aporte').value) || 0;
+  const capital = parseMoeda(document.getElementById('capital').value);
+  const aporte = parseMoeda(document.getElementById('aporte').value);
+
   const taxaInput = parseFloat(document.getElementById('taxa').value);
   const taxaPeriodo = document.getElementById('taxaPeriodo').value;
+
   const tempoInput = parseFloat(document.getElementById('tempo').value);
   const tempoPeriodo = document.getElementById('tempoPeriodo').value;
 
@@ -44,7 +109,7 @@ function calcular() {
     if (tipo === 'composto') {
       montante = montante * (1 + taxa) + aporte;
     } else {
-      montante += capital * taxa + aporte; // juros sempre sobre o capital inicial
+      montante += capital * taxa + aporte;
     }
 
     valores.push(montante);
@@ -53,14 +118,20 @@ function calcular() {
 
   let juros = montante - totalInvestido;
 
+  /* =========================
+     RESULTADO FORMATADO
+  ========================= */
   document.getElementById('resultado').innerHTML = `
-  <div>💰 Investido: ${totalInvestido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
-  <div>📈 Juros: ${juros.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
-  <div style="margin-top:10px; font-weight:bold;">
-    Montante final: ${montante.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
-  </div>
-`;
+    <div>💰 Investido: ${totalInvestido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+    <div>📈 Juros: ${juros.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+    <div style="margin-top:10px; font-weight:bold;">
+      Montante final: ${montante.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+    </div>
+  `;
 
+  /* =========================
+     GRÁFICO
+  ========================= */
   const ctx = document.getElementById('grafico').getContext('2d');
 
   if (window.chart) {
