@@ -21,7 +21,6 @@ body {
   background: #1e293b;
   padding: 30px;
   border-radius: 16px;
-  width: 100%;
   max-width: 420px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.4);
 }
@@ -31,6 +30,7 @@ h1 {
   margin-bottom: 20px;
 }
 
+/* Tabs */
 .tabs {
   display: flex;
   margin-bottom: 20px;
@@ -44,6 +44,11 @@ h1 {
   background: #334155;
   border-radius: 8px;
   margin: 0 5px;
+  transition: 0.2s;
+}
+
+.tab:hover {
+  background: #475569;
 }
 
 .tab.active {
@@ -52,6 +57,7 @@ h1 {
   font-weight: bold;
 }
 
+/* Form */
 .form-group {
   margin-bottom: 15px;
 }
@@ -62,20 +68,36 @@ label {
   font-size: 14px;
 }
 
+/* INPUT PADRÃO */
 input, select {
   width: 100%;
   padding: 10px;
   border-radius: 8px;
-  border: none;
+  border: 1px solid transparent;
   background: #334155;
   color: #fff;
+  transition: 0.2s;
 }
 
+/* Foco bonito (UX) */
+input:focus, select:focus {
+  outline: none;
+  border: 1px solid #38bdf8;
+  background: #1e293b;
+}
+
+/* Placeholder */
+input::placeholder {
+  color: #94a3b8;
+}
+
+/* Layout inline */
 .inline {
   display: flex;
   gap: 10px;
 }
 
+/* BOTÃO */
 button {
   width: 100%;
   padding: 12px;
@@ -85,12 +107,15 @@ button {
   color: white;
   font-size: 16px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 button:hover {
   background: #16a34a;
+  transform: scale(1.02);
 }
 
+/* RESULTADO */
 .result {
   margin-top: 20px;
   padding: 15px;
@@ -98,14 +123,23 @@ button:hover {
   border-radius: 8px;
   text-align: center;
   font-size: 18px;
+  line-height: 1.6;
 }
 
+/* Destaque no valor final */
+.result div:last-child {
+  font-size: 20px;
+  color: #22c55e;
+}
+
+/* Footer */
 footer {
   margin-top: 20px;
   font-size: 12px;
   color: #94a3b8;
 }
 
+/* RESPONSIVO */
 @media (max-width: 480px) {
   .container {
     padding: 20px;

@@ -54,12 +54,12 @@ function calcular() {
   let juros = montante - totalInvestido;
 
   document.getElementById('resultado').innerHTML = `
-    <div>💰 Investido: R$ ${totalInvestido.toFixed(2)}</div>
-    <div>📈 Juros: R$ ${juros.toFixed(2)}</div>
-    <div style="margin-top:10px; font-weight:bold;">
-      Montante final: R$ ${montante.toFixed(2)}
-    </div>
-  `;
+  <div>💰 Investido: ${totalInvestido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+  <div>📈 Juros: ${juros.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+  <div style="margin-top:10px; font-weight:bold;">
+    Montante final: ${montante.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+  </div>
+`;
 
   const ctx = document.getElementById('grafico').getContext('2d');
 

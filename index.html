@@ -15,24 +15,24 @@
   <h1>Calculadora de Juros</h1>
 
   <div class="tabs">
-    <div class="tab active" onclick="switchTab('simples')">Simples</div>
-    <div class="tab" onclick="switchTab('composto')">Composto</div>
+    <div class="tab active" onclick="switchTab('simples', this)">Simples</div>
+    <div class="tab" onclick="switchTab('composto', this)">Composto</div>
   </div>
 
   <div class="form-group">
     <label>Capital (R$)</label>
-    <input type="number" id="capital">
+    <input type="text" id="capital" inputmode="numeric" placeholder="0,00">
   </div>
 
   <div class="form-group">
     <label>Aporte mensal (opcional)</label>
-    <input type="number" id="aporte">
+    <input type="text" id="aporte" inputmode="numeric" placeholder="0,00">
   </div>
 
   <div class="form-group">
     <label>Taxa</label>
     <div class="inline">
-      <input type="number" id="taxa">
+      <input type="number" id="taxa" placeholder="Ex: 1,5">
       <select id="taxaPeriodo">
         <option value="dia">% ao dia</option>
         <option value="mes" selected>% ao mês</option>
@@ -44,7 +44,7 @@
   <div class="form-group">
     <label>Tempo</label>
     <div class="inline">
-      <input type="number" id="tempo">
+      <input type="number" id="tempo" placeholder="Ex: 12">
       <select id="tempoPeriodo">
         <option value="dia">dias</option>
         <option value="mes" selected>meses</option>
